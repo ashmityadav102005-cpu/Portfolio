@@ -28,22 +28,24 @@ export default function Navbar({ activeTab, setActiveTab, onPrintMode }: NavbarP
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         
         {/* Logo Section */}
-        <div 
-          className="flex shrink-0 cursor-pointer items-center space-x-2.5 transition-transform duration-200 hover:scale-102"
+        <button
+          type="button"
+          className="flex shrink-0 cursor-pointer items-center space-x-2.5 text-left transition-transform duration-200 hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-sm"
           onClick={() => setActiveTab('about')}
+          aria-label="Go to About section"
         >
           <div className="flex h-9 w-9 items-center justify-center rounded-sm bg-blue-600 text-white shadow-sm shadow-blue-500/10">
             <Shield className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-sm font-bold tracking-tight text-slate-900 uppercase">
+            <span className="block text-sm font-bold tracking-tight text-slate-900 uppercase">
               Ashmit Yadav
-            </h1>
-            <p className="text-[10px] font-mono font-semibold tracking-wider text-blue-600 uppercase">
+            </span>
+            <span className="block text-[10px] font-mono font-semibold tracking-wider text-blue-600 uppercase">
               B.Tech Cyber Security &amp; Dev
-            </p>
+            </span>
           </div>
-        </div>
+        </button>
 
         {/* Navigation Tabs - Desktop */}
         <nav aria-label="Primary navigation" className="hidden xl:flex items-center space-x-0.5">
@@ -55,6 +57,7 @@ export default function Navbar({ activeTab, setActiveTab, onPrintMode }: NavbarP
                 key={item.id}
                 type="button"
                 id={`nav-${item.id}`}
+                aria-current={isActive ? 'page' : undefined}
                 onClick={() => setActiveTab(item.id)}
                 className={`flex items-center space-x-1.5 px-2.5 py-2 rounded-sm text-[11px] font-bold uppercase tracking-wider whitespace-nowrap transition-all duration-200 cursor-pointer ${
                   isActive
@@ -84,7 +87,7 @@ export default function Navbar({ activeTab, setActiveTab, onPrintMode }: NavbarP
           <a
             href="mailto:ashmityadav102005@gmail.com"
             id="btn-quick-hire"
-            className="rounded-sm bg-slate-900 px-3 sm:px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-200 hover:bg-slate-800 active:scale-98 whitespace-nowrap"
+            className="rounded-sm bg-slate-900 px-3 sm:px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-200 hover:bg-slate-800 active:scale-[0.98] whitespace-nowrap"
           >
             Quick Hire
           </a>
@@ -103,6 +106,7 @@ export default function Navbar({ activeTab, setActiveTab, onPrintMode }: NavbarP
             <button
               key={item.id}
               type="button"
+              aria-current={isActive ? 'page' : undefined}
               onClick={() => setActiveTab(item.id)}
               className={`flex flex-col sm:flex-row sm:space-x-1.5 items-center justify-center py-1.5 px-1 sm:px-2.5 rounded-sm text-[10px] sm:text-xs font-bold uppercase tracking-wide transition-all cursor-pointer shrink-0 ${
                 isActive

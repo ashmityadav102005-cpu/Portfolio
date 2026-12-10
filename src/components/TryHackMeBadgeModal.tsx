@@ -67,7 +67,7 @@ export default function TryHackMeBadgeModal({
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-4 border-b border-slate-800 bg-slate-900 px-5 py-4 text-white">
-              <div>
+              <div className="min-w-0">
                 <span className="inline-flex items-center gap-1.5 rounded-sm border border-rose-400/35 bg-rose-500/15 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-rose-200">
                   <Award className="h-3 w-3 shrink-0" />
                   <span>TryHackMe Earned Badge</span>
@@ -99,6 +99,7 @@ export default function TryHackMeBadgeModal({
                 <img
                   src={badge.imageUrl}
                   alt={`${badge.name} TryHackMe badge`}
+                  decoding="async"
                   className="h-40 w-40 object-contain drop-shadow-sm"
                 />
                 <span className="mt-4 inline-flex items-center gap-1.5 rounded-sm border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700">

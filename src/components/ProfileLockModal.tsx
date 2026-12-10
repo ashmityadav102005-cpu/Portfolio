@@ -16,7 +16,6 @@ import {
   Users,
   EyeOff,
   Lock,
-  Cpu,
   Database,
   Code2,
   Layers,
@@ -303,7 +302,7 @@ export default function ProfileLockModal({ project, isOpen, onClose }: ProfileLo
                     <a
                       href={project.githubUrl}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-sm bg-[#0B1F3A] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition hover:bg-[#132E54]"
                     >
                       <Github className="h-3.5 w-3.5" />

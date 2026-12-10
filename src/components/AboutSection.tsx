@@ -3,18 +3,34 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { basicInfo, contactInfo, softSkills, personalDetails, extracurriculars, growthAreas } from '../data';
-import { Mail, Phone, MapPin, Linkedin, Github, Copy, Check, ShieldAlert, Award, Compass, Heart, Languages, Sparkles } from 'lucide-react';
+import { Mail, Phone, MapPin, Linkedin, Github, Copy, Check, ShieldAlert, Award, Compass, Languages, Sparkles } from 'lucide-react';
 
 export default function AboutSection() {
   const [copiedText, setCopiedText] = useState<'email' | 'phone' | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const handleCopy = (text: string, type: 'email' | 'phone') => {
-    navigator.clipboard.writeText(text);
-    setCopiedText(type);
-    setTimeout(() => setCopiedText(null), 2000);
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopy = async (text: string, type: 'email' | 'phone') => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedText(type);
+      if (copyTimerRef.current !== null) {
+        clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = setTimeout(() => setCopiedText(null), 2000);
+    } catch {
+      // Clipboard API may be unavailable in restricted contexts
+    }
   };
 
   return (
@@ -51,6 +67,7 @@ export default function AboutSection() {
               <img
                 src="https://github.com/ashmityadav102005-cpu.png"
                 alt={basicInfo.fullName}
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="h-full w-full object-cover transition-all duration-500 filter contrast-[1.02] grayscale-[15%] group-hover:grayscale-0 group-hover:scale-105"
               />
@@ -97,7 +114,7 @@ export default function AboutSection() {
               <a
                 href={`https://${contactInfo.github}`}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center space-x-2 rounded-sm border border-slate-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-700 shadow-sm transition hover:bg-slate-50"
               >
                 <Github className="h-4 w-4" />
@@ -106,7 +123,7 @@ export default function AboutSection() {
               <a
                 href={`https://${contactInfo.linkedin}`}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center space-x-2 rounded-sm border border-slate-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-slate-700 shadow-sm transition hover:bg-slate-50"
               >
                 <Linkedin className="h-4 w-4" />
@@ -161,9 +178,11 @@ export default function AboutSection() {
                 <span className="truncate font-mono text-xs text-slate-600">{contactInfo.email}</span>
               </div>
               <button
+                type="button"
                 onClick={() => handleCopy(contactInfo.email, 'email')}
-                className="rounded p-1 hover:bg-slate-200 text-slate-400 hover:text-slate-600"
+                className="rounded p-1 hover:bg-slate-200 text-slate-400 hover:text-slate-600 cursor-pointer"
                 title="Copy Email"
+                aria-label="Copy email address"
               >
                 {copiedText === 'email' ? <Check className="h-3.5 w-3.5 text-blue-600" /> : <Copy className="h-3.5 w-3.5" />}
               </button>
@@ -175,9 +194,11 @@ export default function AboutSection() {
                 <span className="font-mono text-xs text-slate-600">{contactInfo.phone}</span>
               </div>
               <button
+                type="button"
                 onClick={() => handleCopy(contactInfo.phone, 'phone')}
-                className="rounded p-1 hover:bg-slate-200 text-slate-400 hover:text-slate-600"
+                className="rounded p-1 hover:bg-slate-200 text-slate-400 hover:text-slate-600 cursor-pointer"
                 title="Copy Phone"
+                aria-label="Copy phone number"
               >
                 {copiedText === 'phone' ? <Check className="h-3.5 w-3.5 text-blue-600" /> : <Copy className="h-3.5 w-3.5" />}
               </button>

@@ -201,6 +201,7 @@ export default function CertificatePreviewModal({
                     <img
                       src={certificate.fileUrl}
                       alt={`${certificate.title} — ${certificate.issuer}`}
+                      decoding="async"
                       onClick={() => setIsZoomed((prev) => !prev)}
                       className={`mx-auto block w-full rounded-[2px] object-contain ${
                         isZoomed

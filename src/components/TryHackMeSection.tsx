@@ -130,7 +130,7 @@ export default function TryHackMeSection() {
                 <TryHackMeLogoMark />
               </div>
 
-              <div>
+              <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-sm border border-rose-500/40 bg-rose-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-rose-200">
                     <Terminal className="h-3 w-3 shrink-0" />
@@ -297,6 +297,7 @@ export default function TryHackMeSection() {
                       src={badge.imageUrl}
                       alt={`${badge.name} TryHackMe badge`}
                       loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-contain"
                     />
                   </div>

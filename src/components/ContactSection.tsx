@@ -3,11 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { references, contactInfo } from '../data';
 import { Inquiry } from '../types';
-import { Mail, Send, CheckCircle2, User, Building2, MessageSquare, ShieldCheck, Phone, MapPin, Trash2, Database, Key } from 'lucide-react';
+import { Mail, Send, CheckCircle2, User, Building2, MessageSquare, Phone, MapPin, Trash2, Database, Key } from 'lucide-react';
 
 export default function ContactSection() {
   const [name, setName] = useState('');
@@ -18,35 +18,51 @@ export default function ContactSection() {
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [showConsole, setShowConsole] = useState(false);
+  const submitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Load inquiries from localStorage on mount
   useEffect(() => {
-    const cached = localStorage.getItem('ashmit_portfolio_inquiries');
-    if (cached) {
-      try {
-        setInquiries(JSON.parse(cached));
-      } catch (err) {
-        console.error("Inquiries parsing error", err);
+    try {
+      const cached = localStorage.getItem('ashmit_portfolio_inquiries');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed)) {
+          setInquiries(parsed);
+        }
       }
+    } catch {
+      // Ignore malformed or blocked localStorage
     }
+    return () => {
+      if (submitTimerRef.current !== null) {
+        clearTimeout(submitTimerRef.current);
+      }
+    };
   }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || !email || !message) return;
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) return;
 
     const newInquiry: Inquiry = {
       id: Math.random().toString(36).substring(2, 9),
-      name,
-      company: company || 'Independent Recruiter',
-      email,
-      message,
+      name: trimmedName,
+      company: company.trim() || 'Independent Recruiter',
+      email: trimmedEmail,
+      message: trimmedMessage,
       timestamp: new Date().toLocaleString()
     };
 
     const updated = [newInquiry, ...inquiries];
     setInquiries(updated);
-    localStorage.setItem('ashmit_portfolio_inquiries', JSON.stringify(updated));
+    try {
+      localStorage.setItem('ashmit_portfolio_inquiries', JSON.stringify(updated));
+    } catch {
+      // Storage may be full or restricted in private mode
+    }
 
     setIsSubmitted(true);
     setName('');
@@ -54,7 +70,10 @@ export default function ContactSection() {
     setEmail('');
     setMessage('');
 
-    setTimeout(() => {
+    if (submitTimerRef.current !== null) {
+      clearTimeout(submitTimerRef.current);
+    }
+    submitTimerRef.current = setTimeout(() => {
       setIsSubmitted(false);
     }, 4000);
   };
@@ -62,7 +81,11 @@ export default function ContactSection() {
   const handleDeleteInquiry = (id: string) => {
     const filtered = inquiries.filter(i => i.id !== id);
     setInquiries(filtered);
-    localStorage.setItem('ashmit_portfolio_inquiries', JSON.stringify(filtered));
+    try {
+      localStorage.setItem('ashmit_portfolio_inquiries', JSON.stringify(filtered));
+    } catch {
+      // Ignore storage errors
+    }
   };
 
   return (
@@ -83,10 +106,11 @@ export default function ContactSection() {
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Your Name *</label>
+                <label htmlFor="contact-name" className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Your Name *</label>
                 <div className="relative">
                   <User className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
                   <input
+                    id="contact-name"
                     type="text"
                     required
                     value={name}
@@ -98,10 +122,11 @@ export default function ContactSection() {
               </div>
 
               <div>
-                <label className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Company / Organization</label>
+                <label htmlFor="contact-company" className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Company / Organization</label>
                 <div className="relative">
                   <Building2 className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
                   <input
+                    id="contact-company"
                     type="text"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
@@ -113,10 +138,11 @@ export default function ContactSection() {
             </div>
 
             <div>
-              <label className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Your Email Address *</label>
+              <label htmlFor="contact-email" className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Your Email Address *</label>
               <div className="relative">
                 <Mail className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
                 <input
+                  id="contact-email"
                   type="email"
                   required
                   value={email}
@@ -128,10 +154,11 @@ export default function ContactSection() {
             </div>
 
             <div>
-              <label className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Inquiry / Proposal *</label>
+              <label htmlFor="contact-message" className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Inquiry / Proposal *</label>
               <div className="relative">
                 <MessageSquare className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
                 <textarea
+                  id="contact-message"
                   required
                   rows={4}
                   value={message}
@@ -207,6 +234,7 @@ export default function ContactSection() {
 
           <div className="mt-6 pt-5 border-t border-slate-200/60 flex gap-3">
             <button
+              type="button"
               onClick={() => setShowConsole(!showConsole)}
               className="flex-1 flex items-center justify-center space-x-1.5 rounded-sm border border-slate-200 bg-white py-2 text-xs font-bold uppercase tracking-wider text-slate-700 transition hover:bg-slate-100 cursor-pointer"
             >
@@ -246,9 +274,11 @@ export default function ContactSection() {
               {inquiries.map((inq) => (
                 <div key={inq.id} className="rounded-sm bg-slate-900 p-3.5 border border-slate-800 text-left font-mono text-[11px] leading-relaxed relative group">
                   <button
+                    type="button"
                     onClick={() => handleDeleteInquiry(inq.id)}
-                    className="absolute top-2 right-2 text-slate-500 hover:text-red-400 transition opacity-0 group-hover:opacity-100 cursor-pointer"
+                    className="absolute top-2 right-2 text-slate-500 hover:text-red-400 transition opacity-0 group-hover:opacity-100 focus:opacity-100 cursor-pointer"
                     title="Delete Record"
+                    aria-label={`Delete inquiry from ${inq.name}`}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

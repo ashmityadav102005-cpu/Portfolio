@@ -4,9 +4,8 @@
  */
 
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
 import { collegeInfo, schools, certifications, hackathonCertificates, competitions } from '../data';
-import { GraduationCap, Award, ShieldAlert, Calendar, MapPin, CheckCircle2, TrendingUp, Cpu, Trophy } from 'lucide-react';
+import { GraduationCap, Award, Calendar, CheckCircle2, TrendingUp, Cpu, Trophy } from 'lucide-react';
 
 export default function EducationSection() {
   const [hoveredSem, setHoveredSem] = useState<string | null>(null);
@@ -27,7 +26,8 @@ export default function EducationSection() {
   // Helper coordinate mapper
   const getX = (index: number) => {
     const usableWidth = chartWidth - padding.left - padding.right;
-    return padding.left + (index / (dataPoints.length - 1)) * usableWidth;
+    const divisor = Math.max(1, dataPoints.length - 1);
+    return padding.left + (index / divisor) * usableWidth;
   };
 
   const getY = (value: number) => {
@@ -116,7 +116,7 @@ export default function EducationSection() {
               <div>
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400">
-                    {school.level} Intermediate (CBSE)
+                    {school.level === '10th' ? `${school.level} Secondary (${school.board})` : `${school.level} Intermediate (${school.board})`}
                   </span>
                   <span className="mt-1 sm:mt-0 inline-flex items-center space-x-1.5 rounded-sm bg-slate-100 border border-slate-200 px-2.5 py-0.5 text-[10px] font-mono font-bold text-slate-500">
                     <Calendar className="h-3 w-3" />
@@ -125,7 +125,7 @@ export default function EducationSection() {
                 </div>
 
                 <h3 className="mt-1.5 text-sm font-bold text-slate-900 uppercase tracking-tight">
-                  Senior Secondary Education (Science Stream)
+                  {school.level === '10th' ? 'Secondary Education (High School)' : 'Senior Secondary Education (Science Stream)'}
                 </h3>
                 <p className="text-xs text-slate-500 font-bold uppercase">{school.name}</p>
 
@@ -162,6 +162,8 @@ export default function EducationSection() {
             <div className="mt-6 flex justify-center w-full bg-slate-50/50 p-2.5 rounded-sm border border-slate-100 shadow-sm">
               <svg 
                 viewBox={`0 0 ${chartWidth} ${chartHeight}`} 
+                role="img"
+                aria-label="Semester SGPA progression chart from Sem 1 to Sem 5"
                 className="w-full h-auto overflow-visible select-none"
               >
                 {/* Horizontal helper gridlines */}
@@ -344,15 +346,19 @@ export default function EducationSection() {
             <h4 className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400">
               Campus Accomplishments
             </h4>
-            <div className="mt-2.5 flex gap-3">
-              <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-blue-50 border border-blue-100 text-blue-600">
-                <CheckCircle2 className="h-4 w-4" />
-              </div>
-              <div>
-                <h4 className="text-xs font-bold text-slate-900 uppercase tracking-tight">{competitions[0].name}</h4>
-                <span className="text-[9px] font-mono uppercase text-slate-400">{competitions[0].type}</span>
-                <p className="mt-0.5 text-xs text-slate-500 leading-snug">{competitions[0].description}</p>
-              </div>
+            <div className="mt-2.5 space-y-3">
+              {competitions.map((comp, idx) => (
+                <div key={idx} className="flex gap-3">
+                  <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-blue-50 border border-blue-100 text-blue-600">
+                    <CheckCircle2 className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-bold text-slate-900 uppercase tracking-tight">{comp.name}</h4>
+                    <span className="text-[9px] font-mono uppercase text-slate-400">{comp.type}</span>
+                    <p className="mt-0.5 text-xs text-slate-500 leading-snug">{comp.description}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>

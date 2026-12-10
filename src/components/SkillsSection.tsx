@@ -4,9 +4,8 @@
  */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { motion } from 'motion/react';
 import { technicalSkills, contactInfo } from '../data';
-import { Code2, Terminal, Play, RotateCcw, Cpu, CheckCircle2, ChevronRight, Award, ExternalLink, Sliders } from 'lucide-react';
+import { Terminal, Play, RotateCcw, CheckCircle2, ExternalLink, Sliders } from 'lucide-react';
 
 interface Algorithm {
   id: string;
@@ -30,8 +29,19 @@ const algorithmsList: Algorithm[] = [
     defaultInputs: { arrayStr: '1, 3, 5, 8, 12, 17, 21, 34', target: 12 },
     code: `#include <iostream>\n#include <vector>\n\nint binarySearch(const std::vector<int>& arr, int target) {\n    int left = 0;\n    int right = arr.size() - 1;\n    \n    while (left <= right) {\n        int mid = left + (right - left) / 2;\n        if (arr[mid] == target) return mid;\n        if (arr[mid] < target) left = mid + 1;\n        else right = mid - 1;\n    }\n    return -1;\n}`,
     execute: (inputs) => {
-      const arr = inputs.arrayStr.split(',').map((x: string) => parseInt(x.trim(), 10)).sort((a: number, b: number) => a - b);
-      const target = parseInt(inputs.target, 10);
+      const arr = String(inputs.arrayStr ?? '')
+        .split(',')
+        .map((x: string) => parseInt(x.trim(), 10))
+        .filter((n: number) => !Number.isNaN(n))
+        .sort((a: number, b: number) => a - b);
+      const target = parseInt(String(inputs.target ?? ''), 10);
+      if (arr.length === 0 || Number.isNaN(target)) {
+        return {
+          logs: [`[FAILED] Please provide valid comma-separated integers and a numeric target.`],
+          result: 'Invalid Input',
+          passed: false,
+        };
+      }
       const logs = [
         `$ g++ -O3 binary_search.cpp -o binary_search`,
         `[INFO] Compilation completed (assembly output size: 2.1KB)`,
@@ -79,8 +89,18 @@ const algorithmsList: Algorithm[] = [
     defaultInputs: { arrayStr: '2, 7, 11, 15', targetSum: 9 },
     code: `#include <vector>\n#include <unordered_map>\n\nstd::vector<int> twoSum(std::vector<int>& nums, int target) {\n    std::unordered_map<int, int> seen;\n    for (int i = 0; i < nums.size(); ++i) {\n        int complement = target - nums[i];\n        if (seen.count(complement)) {\n            return {seen[complement], i};\n        }\n        seen[nums[i]] = i;\n    }\n    return {};\n}`,
     execute: (inputs) => {
-      const nums = inputs.arrayStr.split(',').map((x: string) => parseInt(x.trim(), 10));
-      const target = parseInt(inputs.targetSum, 10);
+      const nums = String(inputs.arrayStr ?? '')
+        .split(',')
+        .map((x: string) => parseInt(x.trim(), 10))
+        .filter((n: number) => !Number.isNaN(n));
+      const target = parseInt(String(inputs.targetSum ?? ''), 10);
+      if (nums.length < 2 || Number.isNaN(target)) {
+        return {
+          logs: [`[FAILED] Please enter at least two valid integers and a numeric target sum.`],
+          result: 'Invalid Input',
+          passed: false,
+        };
+      }
       const logs = [
         `$ g++ -O3 two_sum.cpp -o two_sum && ./two_sum`,
         `[INFO] Initiating hashmap scan on input: [${nums.join(', ')}]`,
@@ -269,7 +289,7 @@ export default function SkillsSection() {
             <a 
               href={`https://${contactInfo.leetcode}`} 
               target="_blank" 
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center space-x-1 text-xs text-blue-600 hover:text-blue-700 font-bold uppercase tracking-wider"
             >
               <span>Verify Profile</span>
@@ -301,11 +321,11 @@ export default function SkillsSection() {
             </div>
           </div>
           <div className="mt-6 border-t border-slate-100 pt-4 flex items-center justify-between">
-            <span className="text-xs font-mono font-bold text-slate-500">@ashmityadav1021</span>
+            <span className="text-xs font-mono font-bold text-slate-500">@ashmityadav10201</span>
             <a 
               href={`https://${contactInfo.hackerrank}`} 
               target="_blank" 
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center space-x-1 text-xs text-blue-600 hover:text-blue-700 font-bold uppercase tracking-wider"
             >
               <span>Verify Profile</span>
@@ -467,8 +487,9 @@ export default function SkillsSection() {
                 {selectedAlg.id === 'binary-search' && (
                   <>
                     <div>
-                      <label className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Array (comma separated)</label>
+                      <label htmlFor="alg-bs-array" className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Array (comma separated)</label>
                       <input
+                        id="alg-bs-array"
                         type="text"
                         value={inputs.arrayStr || ''}
                         onChange={(e) => handleInputChange('arrayStr', e.target.value)}
@@ -476,8 +497,9 @@ export default function SkillsSection() {
                       />
                     </div>
                     <div>
-                      <label className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Target Element</label>
+                      <label htmlFor="alg-bs-target" className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Target Element</label>
                       <input
+                        id="alg-bs-target"
                         type="number"
                         value={inputs.target ?? ''}
                         onChange={(e) => handleInputChange('target', e.target.value)}
@@ -490,8 +512,9 @@ export default function SkillsSection() {
                 {selectedAlg.id === 'two-sum' && (
                   <>
                     <div>
-                      <label className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Numbers (comma separated)</label>
+                      <label htmlFor="alg-ts-array" className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Numbers (comma separated)</label>
                       <input
+                        id="alg-ts-array"
                         type="text"
                         value={inputs.arrayStr || ''}
                         onChange={(e) => handleInputChange('arrayStr', e.target.value)}
@@ -499,8 +522,9 @@ export default function SkillsSection() {
                       />
                     </div>
                     <div>
-                      <label className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Required Sum Target</label>
+                      <label htmlFor="alg-ts-sum" className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Required Sum Target</label>
                       <input
+                        id="alg-ts-sum"
                         type="number"
                         value={inputs.targetSum ?? ''}
                         onChange={(e) => handleInputChange('targetSum', e.target.value)}
@@ -512,8 +536,9 @@ export default function SkillsSection() {
 
                 {selectedAlg.id === 'valid-palindrome' && (
                   <div className="sm:col-span-2">
-                    <label className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Test Sentence / Phrase</label>
+                    <label htmlFor="alg-pal-text" className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Test Sentence / Phrase</label>
                     <input
+                      id="alg-pal-text"
                       type="text"
                       value={inputs.text || ''}
                       onChange={(e) => handleInputChange('text', e.target.value)}
@@ -524,8 +549,9 @@ export default function SkillsSection() {
 
                 {selectedAlg.id === 'sha256-simulator' && (
                   <div className="sm:col-span-2">
-                    <label className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Input Text Block to Hash</label>
+                    <label htmlFor="alg-sha-text" className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Input Text Block to Hash</label>
                     <input
+                      id="alg-sha-text"
                       type="text"
                       value={inputs.textBlock || ''}
                       onChange={(e) => handleInputChange('textBlock', e.target.value)}
@@ -576,7 +602,7 @@ export default function SkillsSection() {
             {/* Results and triggers */}
             <div className="border-t border-slate-800 pt-3 mt-4">
               {terminalStatus === 'completed' && (
-                <div className="rounded-sm bg-blue-950/40 p-2.5 border border-blue-850/30 mb-3 flex items-center justify-between">
+                <div className="rounded-sm bg-blue-950/40 p-2.5 border border-blue-800/40 mb-3 flex items-center justify-between">
                   <div>
                     <span className="block text-[9px] font-mono uppercase text-blue-400">Return Output</span>
                     <span className="font-mono text-xs font-bold text-blue-300 truncate max-w-[180px] block">{outputResult}</span>

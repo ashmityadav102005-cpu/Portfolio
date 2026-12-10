@@ -8,7 +8,7 @@ import { motion } from 'motion/react';
 import { projects, profileLockProject } from '../data';
 import ProfileLockThumbnail from './ProfileLockThumbnail';
 import ProfileLockModal from './ProfileLockModal';
-import { ShieldAlert, ShieldCheck, FileSearch, HardDrive, AlertTriangle, Play, RefreshCw, Terminal, Check, Info, FileText, ArrowUpRight, Github, ExternalLink, Lock } from 'lucide-react';
+import { FileSearch, HardDrive, RefreshCw, Terminal, Check, Info, FileText, ArrowUpRight, Github, ExternalLink, Lock } from 'lucide-react';
 
 interface MockFile {
   name: string;
@@ -62,7 +62,7 @@ const mockFiles: MockFile[] = [
       `[CRITICAL] Spoofing integrity violation! Extension says ".png" but magic bytes declare Windows Executable ("MZ")!`,
       `[DB_QUERY] Searching signatures blacklist...`,
       `[DB_QUERY] Blacklist match: Possible remote access trojan (RAT) payload vector.`,
-      `[STATUS] ALERTI EXECUTABLE DISGUISED AS IMAGE. BLOCK IMMEDIATELY.`
+      `[STATUS] ALERT! EXECUTABLE DISGUISED AS IMAGE. BLOCK IMMEDIATELY.`
     ]
   },
   {
@@ -245,7 +245,7 @@ export default function ProjectsSection() {
                   <a
                     href={profileLockProject.githubUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-sm border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-800 shadow-xs transition-all duration-200 hover:border-[#0B1F3A] hover:bg-slate-50"
                   >
                     <Github className="h-3.5 w-3.5" />
@@ -452,9 +452,9 @@ export default function ProjectsSection() {
                   scanLogs.map((log, idx) => (
                     <div key={idx} className={
                       log.startsWith('[LOAD]') ? 'text-blue-400 font-bold' :
-                      log.startsWith('[CRITICAL]') ? 'text-rose-400 font-bold animate-pulse' :
+                      log.startsWith('[CRITICAL]') || log.includes('ALERT!') || log.includes('RISK DETECTED') ? 'text-rose-400 font-bold' :
                       log.includes('[SUCCESS]') || log.includes('VERIFIED SAFE') ? 'text-emerald-400 font-semibold' :
-                      log.startsWith('[WARNING]') ? 'text-amber-400 font-semibold' : 'text-slate-300'
+                      log.includes('WARNING') || log.includes('Warning:') ? 'text-amber-400 font-semibold' : 'text-slate-300'
                     }>
                       {log}
                     </div>

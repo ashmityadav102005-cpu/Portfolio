@@ -178,6 +178,7 @@ export default function CertificationsSection() {
                     src={previewImage}
                     alt={`${cert.title} certificate issued by ${cert.issuer}`}
                     loading="lazy"
+                    decoding="async"
                     className="h-full w-full rounded-[2px] border border-slate-200/80 bg-white object-contain shadow-xs transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 ) : (
