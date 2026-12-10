@@ -5,10 +5,12 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
-import { projects, profileLockProject } from '../data';
+import { projects, profileLockProject, hospitalReadmissionProject } from '../data';
 import ProfileLockThumbnail from './ProfileLockThumbnail';
 import ProfileLockModal from './ProfileLockModal';
-import { FileSearch, HardDrive, RefreshCw, Terminal, Check, Info, FileText, ArrowUpRight, Github, ExternalLink, Lock } from 'lucide-react';
+import HospitalReadmissionModal from './HospitalReadmissionModal';
+import hospitalReadmissionThumb from '../assets/images/hospital_readmission_ai_thumb_1796897455803.jpg';
+import { FileSearch, HardDrive, RefreshCw, Terminal, Check, Info, FileText, ArrowUpRight, Github, ExternalLink, Lock, Activity, Sparkles } from 'lucide-react';
 
 interface MockFile {
   name: string;
@@ -114,6 +116,7 @@ export default function ProjectsSection() {
   const [scanLogs, setScanLogs] = useState<string[]>([]);
   const [scanStatus, setScanStatus] = useState<'idle' | 'scanning' | 'done'>('idle');
   const [threatScore, setThreatScore] = useState<number>(0);
+  const [isHospitalModalOpen, setIsHospitalModalOpen] = useState<boolean>(false);
   const [isProfileLockOpen, setIsProfileLockOpen] = useState<boolean>(false);
   const [showGithubNotice, setShowGithubNotice] = useState<boolean>(false);
   const scanIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -158,6 +161,177 @@ export default function ProjectsSection() {
 
   return (
     <div className="space-y-10 py-6 font-sans">
+
+      {/* #1 Top Featured Project Card: Hospital Readmission AI */}
+      <motion.article
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35 }}
+        aria-label={hospitalReadmissionProject.seoTitle}
+        className="group relative overflow-hidden rounded-md border-2 border-[#0B1F3A]/20 bg-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-600/45 hover:shadow-lg"
+      >
+        {/* Top Featured Accent Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#173257] bg-[#0B1F3A] px-5 py-2.5 text-white sm:px-6">
+          <div className="flex items-center gap-2">
+            <Sparkles className="h-3.5 w-3.5 text-blue-300 shrink-0" />
+            <span className="font-mono text-[10px] font-black uppercase tracking-widest text-blue-200">
+              Featured Project #01
+            </span>
+          </div>
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-300">
+            {hospitalReadmissionProject.fullCategory}
+          </span>
+        </div>
+
+        <div className="grid gap-6 p-6 lg:grid-cols-12 lg:items-center lg:gap-8">
+          {/* Healthcare AI Project Thumbnail */}
+          <div className="lg:col-span-6">
+            <div
+              onClick={() => setIsHospitalModalOpen(true)}
+              role="button"
+              tabIndex={0}
+              aria-label="Inspect Hospital Readmission AI project details"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setIsHospitalModalOpen(true);
+                }
+              }}
+              className="relative overflow-hidden rounded-md border border-slate-200 bg-[#0B1F3A] shadow-sm cursor-pointer transition-transform duration-300 group-hover:scale-[1.01] focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
+            >
+              <div className="aspect-[16/9] w-full overflow-hidden">
+                <img
+                  src={hospitalReadmissionThumb}
+                  alt="Hospital Readmission AI — Healthcare AI data processing and 30-day readmission risk prediction thumbnail"
+                  referrerPolicy="no-referrer"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/85 via-[#0B1F3A]/15 to-transparent" />
+              <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-sm border border-blue-400/35 bg-[#0B1F3A]/85 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-blue-200 backdrop-blur-xs">
+                  <Activity className="h-3 w-3 text-cyan-300 shrink-0" />
+                  <span>30-Day Risk Classification</span>
+                </span>
+                <div className="flex items-center gap-1">
+                  <span className="rounded-sm border border-emerald-400/40 bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-emerald-200 backdrop-blur-xs">
+                    Low
+                  </span>
+                  <span className="rounded-sm border border-amber-400/40 bg-amber-500/20 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-amber-200 backdrop-blur-xs">
+                    Med
+                  </span>
+                  <span className="rounded-sm border border-rose-400/40 bg-rose-500/20 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-rose-200 backdrop-blur-xs">
+                    High
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Project Summary, Key Highlights & Actions */}
+          <div className="lg:col-span-6 flex flex-col justify-between space-y-4">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1 rounded-sm bg-blue-600 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+                  <Activity className="h-3 w-3 text-blue-100" />
+                  <span>{hospitalReadmissionProject.cardCategory}</span>
+                </span>
+                <span className="rounded-sm border border-blue-100 bg-blue-50 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-blue-700">
+                  Full-Stack ML &amp; ETL Platform
+                </span>
+              </div>
+
+              <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-[26px]">
+                {hospitalReadmissionProject.name}
+              </h1>
+              <p className="mt-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                Automated Hospital Data Processing &amp; 30-Day Readmission Risk Prediction
+              </p>
+
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 border-l-2 border-blue-600 pl-3.5">
+                {hospitalReadmissionProject.shortDescription}
+              </p>
+            </div>
+
+            {/* Key Capabilities Preview */}
+            <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+              {hospitalReadmissionProject.features.slice(0, 6).map((feat) => (
+                <div
+                  key={feat.title}
+                  className="flex items-start gap-1.5 text-xs text-slate-700"
+                >
+                  <Check className="h-3.5 w-3.5 mt-0.5 shrink-0 text-blue-600" />
+                  <span className="leading-snug font-medium">{feat.title}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Technology Stack Badges */}
+            <div>
+              <span className="block font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">
+                Technology Stack
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {hospitalReadmissionProject.techStack.map((tech) => (
+                  <span
+                    key={tech.name}
+                    className="rounded-sm border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[10px] font-bold text-[#0B1F3A] transition-colors group-hover:border-blue-200 group-hover:bg-blue-50/40"
+                  >
+                    {tech.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Interactive Actions */}
+            <div className="pt-1">
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  id="btn-view-hospital-readmission-ai"
+                  onClick={() => setIsHospitalModalOpen(true)}
+                  className="inline-flex items-center gap-2 rounded-sm bg-[#0B1F3A] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-200 hover:bg-blue-700 active:scale-[0.99] cursor-pointer"
+                >
+                  <span>View Project</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </button>
+
+                <a
+                  href={hospitalReadmissionProject.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-sm border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-800 shadow-xs transition-all duration-200 hover:border-[#0B1F3A] hover:bg-slate-50"
+                >
+                  <Github className="h-3.5 w-3.5" />
+                  <span>GitHub</span>
+                  <ExternalLink className="h-3 w-3 text-slate-400" />
+                </a>
+
+                {hospitalReadmissionProject.liveDemoUrl && (
+                  <a
+                    href={hospitalReadmissionProject.liveDemoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-sm border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-blue-700 transition-all duration-200 hover:bg-blue-100"
+                  >
+                    <span>Live Demo</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </motion.article>
+
+      {/* Hospital Readmission AI Detailed Modal */}
+      <HospitalReadmissionModal
+        project={hospitalReadmissionProject}
+        thumbnailSrc={hospitalReadmissionThumb}
+        isOpen={isHospitalModalOpen}
+        onClose={() => setIsHospitalModalOpen(false)}
+      />
 
       {/* Featured Project Card: ProfileLock */}
       <motion.article
@@ -294,9 +468,9 @@ export default function ProjectsSection() {
             <span className="rounded-sm bg-blue-50 border border-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-700 uppercase font-mono">
               B.Tech Cyber Security Project
             </span>
-            <h1 className="mt-2 text-xl font-extrabold text-slate-900 leading-snug uppercase tracking-tight">
+            <h2 className="mt-2 text-xl font-extrabold text-slate-900 leading-snug uppercase tracking-tight">
               {activeProj.title}
-            </h1>
+            </h2>
             <p className="text-xs text-slate-400 mt-0.5 font-bold uppercase tracking-wider">{activeProj.duration} | Lead Backend Architect</p>
           </div>
           

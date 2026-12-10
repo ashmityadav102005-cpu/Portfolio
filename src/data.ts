@@ -190,6 +190,103 @@ export const profileLockProject: FeaturedProjectDetails = {
   liveDemoUrl: ""
 };
 
+export const hospitalReadmissionProject: FeaturedProjectDetails = {
+  id: "hospital-readmission-ai",
+  name: "Hospital Readmission AI",
+  seoTitle: "Hospital Readmission AI – Automated Data Processing & 30-Day Readmission Risk Prediction",
+  seoDescription: "An AI-powered hospital readmission risk prediction platform that automates hospital data processing, improves data quality, and estimates the likelihood of patient readmission within 30 days of discharge.",
+  cardCategory: "AI & Healthcare Tech",
+  fullCategory: "Artificial Intelligence | Machine Learning | Healthcare Technology",
+  duration: "2026",
+  role: "Top Featured Project · Full-Stack AI & Data Engineering",
+  shortDescription: "An AI-powered hospital readmission risk prediction platform that automates hospital data processing, improves data quality, and estimates the likelihood of patient readmission within 30 days of discharge.",
+  overview: "Hospital Readmission AI is a full-stack healthcare analytics platform engineered to ingest raw hospital admission datasets, clean and validate records through an automated Python ETL pipeline, persist structured clinical data in Microsoft SQL Server, and serve Scikit-learn machine learning predictions via FastAPI. A Java 17 Spring Boot backend and React TypeScript dashboard enable clinical teams to evaluate 30-day readmission risk levels, monitor upload data quality, review patient admission histories, manage follow-ups, and generate visual analytics reports.",
+  problemStatement: "Unplanned 30-day hospital readmissions strain clinical resources and affect patient outcomes, yet raw hospital records often arrive with missing, inconsistent, or duplicate values—making manual cleaning slow and leaving care teams without timely data-driven signals to prioritize post-discharge follow-ups.",
+  solution: "Combines an automated Python ETL and data-quality validation pipeline with a FastAPI Scikit-learn risk prediction service, a Spring Boot enterprise API backed by SQL Server, and an interactive React + Recharts analytics dashboard for clinical workflows and follow-up tracking.",
+  features: [
+    {
+      title: "Automated ETL and Data Processing",
+      detail: "Python ETL pipeline ingests uploaded hospital admission files and transforms raw records into structured tables loaded into SQL Server."
+    },
+    {
+      title: "Hospital Data Cleaning and Validation",
+      detail: "Applies automated cleaning, deduplication, range checks, and date-logic validation rules to catch malformed clinical records."
+    },
+    {
+      title: "Data Quality Monitoring",
+      detail: "Generates structured quality reports for uploads so teams can inspect missing values, anomalies, and validation outcomes directly in the interface."
+    },
+    {
+      title: "Machine Learning-Based Readmission Risk Prediction",
+      detail: "Serves a trained Scikit-learn model through a FastAPI inference service to estimate 30-day patient readmission likelihood."
+    },
+    {
+      title: "Low, Medium, and High Risk Classification",
+      detail: "Categorizes predicted readmission probabilities into Low, Medium, and High risk bands to help care teams prioritize attention."
+    },
+    {
+      title: "Healthcare Analytics Dashboard",
+      detail: "Interactive React and Recharts dashboard surfacing operational views of risk distributions, upload activity, and clinical indicators."
+    },
+    {
+      title: "Patient Admission History",
+      detail: "Dedicated patient records views for searching patients and reviewing historical admissions alongside risk assessments."
+    },
+    {
+      title: "Follow-Up Management",
+      detail: "Workflow module for scheduling, tracking, and managing post-discharge patient follow-up actions."
+    },
+    {
+      title: "Reporting and Visualization",
+      detail: "Visual analytics charts and structured reporting views built with Recharts for reviewing readmission trends and data quality."
+    }
+  ],
+  techStack: [
+    { name: "React", role: "Interactive Clinical UI" },
+    { name: "TypeScript", role: "Type-Safe Frontend Tooling" },
+    { name: "Vite", role: "Fast Frontend Build Tool" },
+    { name: "Tailwind CSS", role: "Responsive UI Styling" },
+    { name: "Java 17", role: "Enterprise Backend Runtime" },
+    { name: "Spring Boot", role: "REST API & Security Layer" },
+    { name: "Python", role: "ETL Pipeline & ML Core" },
+    { name: "FastAPI", role: "ML Prediction Microservice" },
+    { name: "Pandas", role: "Tabular Data Cleaning & ETL" },
+    { name: "NumPy", role: "Numerical Feature Processing" },
+    { name: "Scikit-learn", role: "Readmission Risk ML Model" },
+    { name: "SQL Server", role: "Relational Clinical Database" },
+    { name: "Recharts", role: "Healthcare Data Visualization" }
+  ],
+  workingProcess: [
+    {
+      step: 1,
+      title: "Hospital Data Ingestion",
+      description: "Raw admission CSV datasets are uploaded through the web platform for automated processing."
+    },
+    {
+      step: 2,
+      title: "Automated Cleaning & Validation",
+      description: "Python ETL modules clean fields, remove duplicates, validate clinical constraints, and record data quality reports."
+    },
+    {
+      step: 3,
+      title: "SQL Server Persistence",
+      description: "Validated patient, admission, and quality records are stored in Microsoft SQL Server with structured schemas and views."
+    },
+    {
+      step: 4,
+      title: "ML Readmission Risk Scoring",
+      description: "The FastAPI service loads the Scikit-learn pipeline to output 30-day readmission probability and Low/Medium/High risk bands."
+    },
+    {
+      step: 5,
+      title: "Clinical Dashboard & Follow-Ups",
+      description: "Spring Boot APIs power the React and Recharts interface for reviewing patient histories, analytics, and post-discharge follow-ups."
+    }
+  ],
+  githubUrl: "https://github.com/AashiBindal/Hospital-Readmission-AI",
+  liveDemoUrl: ""
+};
+
 export const certifications: Certification[] = [
   {
     name: "Deloitte Certification",
