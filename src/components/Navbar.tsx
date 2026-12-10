@@ -4,7 +4,7 @@
  */
 
 import React from 'react';
-import { Shield, FileText, Mail, User, Code2, Briefcase, GraduationCap, Award } from 'lucide-react';
+import { Shield, FileText, Mail, User, Code2, GraduationCap, Award, Terminal } from 'lucide-react';
 
 interface NavbarProps {
   activeTab: string;
@@ -15,11 +15,12 @@ interface NavbarProps {
 export default function Navbar({ activeTab, setActiveTab, onPrintMode }: NavbarProps) {
   const navItems = [
     { id: 'about', label: 'About', mobileLabel: 'About', icon: User },
-    { id: 'skills', label: 'Skills (DSA)', mobileLabel: 'DSA', icon: Code2 },
+    { id: 'skills', label: 'Skills', mobileLabel: 'DSA', icon: Code2 },
     { id: 'projects', label: 'Projects', mobileLabel: 'Projects', icon: Shield },
     { id: 'education', label: 'Education', mobileLabel: 'Acad', icon: GraduationCap },
     { id: 'certifications', label: 'Certifications', mobileLabel: 'Certs', icon: Award },
-    { id: 'contact', label: 'Contact', mobileLabel: 'Contact', icon: Mail },
+    { id: 'tryhackme', label: 'TryHackMe', mobileLabel: 'THM', icon: Terminal },
+    { id: 'contact', label: 'Contact', mobileLabel: 'Mail', icon: Mail },
   ];
 
   return (
@@ -45,7 +46,7 @@ export default function Navbar({ activeTab, setActiveTab, onPrintMode }: NavbarP
         </div>
 
         {/* Navigation Tabs - Desktop */}
-        <nav aria-label="Primary navigation" className="hidden xl:flex items-center space-x-1">
+        <nav aria-label="Primary navigation" className="hidden xl:flex items-center space-x-0.5">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -55,13 +56,13 @@ export default function Navbar({ activeTab, setActiveTab, onPrintMode }: NavbarP
                 type="button"
                 id={`nav-${item.id}`}
                 onClick={() => setActiveTab(item.id)}
-                className={`flex items-center space-x-1.5 px-3 py-2 rounded-sm text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                className={`flex items-center space-x-1.5 px-2.5 py-2 rounded-sm text-[11px] font-bold uppercase tracking-wider whitespace-nowrap transition-all duration-200 cursor-pointer ${
                   isActive
                     ? 'bg-blue-50 text-blue-700 border-b-2 border-blue-600'
                     : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                 }`}
               >
-                <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-blue-600' : 'text-slate-400'}`} />
+                <Icon className={`h-3.5 w-3.5 shrink-0 ${isActive ? 'text-blue-600' : 'text-slate-400'}`} />
                 <span>{item.label}</span>
               </button>
             );
@@ -93,7 +94,7 @@ export default function Navbar({ activeTab, setActiveTab, onPrintMode }: NavbarP
       {/* Navigation Tablet & Mobile Tab Bar */}
       <nav
         aria-label="Responsive navigation"
-        className="flex xl:hidden border-t border-slate-200 bg-white px-1 sm:px-4 py-1 justify-around"
+        className="flex xl:hidden border-t border-slate-200 bg-white px-1 sm:px-4 py-1 justify-around overflow-x-auto"
       >
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -103,14 +104,14 @@ export default function Navbar({ activeTab, setActiveTab, onPrintMode }: NavbarP
               key={item.id}
               type="button"
               onClick={() => setActiveTab(item.id)}
-              className={`flex flex-col sm:flex-row sm:space-x-1.5 items-center justify-center py-1.5 px-1.5 sm:px-3 rounded-sm text-[10px] sm:text-xs font-bold uppercase tracking-wide transition-all cursor-pointer ${
+              className={`flex flex-col sm:flex-row sm:space-x-1.5 items-center justify-center py-1.5 px-1 sm:px-2.5 rounded-sm text-[10px] sm:text-xs font-bold uppercase tracking-wide transition-all cursor-pointer shrink-0 ${
                 isActive
                   ? 'text-blue-600 sm:bg-blue-50 sm:text-blue-700'
                   : 'text-slate-500 hover:text-slate-900'
               }`}
             >
               <Icon className={`h-4 w-4 mb-0.5 sm:mb-0 shrink-0 ${isActive ? 'text-blue-600' : 'text-slate-400'}`} />
-              <span className="sm:hidden truncate max-w-[54px]">{item.mobileLabel}</span>
+              <span className="sm:hidden truncate max-w-[48px]">{item.mobileLabel}</span>
               <span className="hidden sm:inline whitespace-nowrap">{item.label}</span>
             </button>
           );

@@ -18,6 +18,8 @@ import {
   ZoomIn,
   ZoomOut,
   Hash,
+  CheckCircle2,
+  BookOpen,
 } from 'lucide-react';
 
 interface CertificatePreviewModalProps {
@@ -95,11 +97,19 @@ export default function CertificatePreviewModal({
                   >
                     {certificate.category === 'Certification' ? (
                       <Award className="h-3 w-3 shrink-0" />
+                    ) : certificate.progressPercent !== undefined ? (
+                      <BookOpen className="h-3 w-3 shrink-0" />
                     ) : (
                       <Trophy className="h-3 w-3 shrink-0" />
                     )}
-                    <span>{certificate.category}</span>
+                    <span>{certificate.badgeLabel ?? certificate.category}</span>
                   </span>
+                  {certificate.completionStatus && (
+                    <span className="inline-flex items-center gap-1 rounded-sm border border-emerald-400/40 bg-emerald-500/20 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-200">
+                      <CheckCircle2 className="h-3 w-3 shrink-0" />
+                      <span>{certificate.completionStatus}</span>
+                    </span>
+                  )}
                   <span className="rounded-sm border border-slate-700 bg-slate-800 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-300">
                     {isPdf ? 'PDF Document' : 'Image Preview'}
                   </span>
@@ -114,12 +124,17 @@ export default function CertificatePreviewModal({
                 <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-300">
                   <span className="inline-flex items-center gap-1.5">
                     <Building2 className="h-3.5 w-3.5 text-blue-400 shrink-0" />
-                    <span>{certificate.issuer}</span>
+                    <span>
+                      {certificate.issuer}
+                      {certificate.platform ? ` · Platform: ${certificate.platform}` : ''}
+                    </span>
                   </span>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
-                    <Calendar className="h-3.5 w-3.5 text-blue-400 shrink-0" />
-                    <span>{certificate.completionDate}</span>
-                  </span>
+                  {certificate.completionDate && (
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
+                      <Calendar className="h-3.5 w-3.5 text-blue-400 shrink-0" />
+                      <span>{certificate.completionDate}</span>
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -205,8 +220,21 @@ export default function CertificatePreviewModal({
                   </p>
                 )}
 
-                {(certificate.validUntil || certificate.credentialId) && (
+                {(certificate.validUntil ||
+                  certificate.credentialId ||
+                  certificate.progressPercent !== undefined) && (
                   <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 border-t border-slate-100 pt-3 font-mono text-[11px] text-slate-600">
+                    {certificate.progressPercent !== undefined && (
+                      <span className="inline-flex items-center gap-1.5">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                        <span>
+                          <strong className="text-emerald-700">
+                            {certificate.progressPercent}% Course Completion
+                          </strong>
+                          {certificate.progressDetail ? ` (${certificate.progressDetail})` : ''}
+                        </span>
+                      </span>
+                    )}
                     {certificate.validUntil && (
                       <span className="inline-flex items-center gap-1.5">
                         <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />

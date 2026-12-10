@@ -20,6 +20,8 @@ import {
   ExternalLink,
   FileText,
   ShieldCheck,
+  CheckCircle2,
+  BookOpen,
 } from 'lucide-react';
 
 type FilterOption = 'All' | CertificateCategory;
@@ -95,7 +97,7 @@ export default function CertificationsSection() {
             </div>
             <div className="rounded-sm border border-slate-200 bg-slate-50 px-3.5 py-2.5">
               <span className="block font-mono text-[9px] font-bold uppercase tracking-wider text-slate-400">
-                Hackathons
+                Achievements
               </span>
               <span className="mt-0.5 block font-mono text-xl font-black text-slate-800">
                 {counts.achievements}
@@ -188,7 +190,7 @@ export default function CertificationsSection() {
                 )}
 
                 {/* Top-Left Category Badge */}
-                <div className="pointer-events-none absolute top-3.5 left-3.5 flex items-center gap-1.5">
+                <div className="pointer-events-none absolute top-3.5 left-3.5 right-3.5 flex flex-wrap items-center justify-between gap-1.5">
                   <span
                     className={`inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider shadow-xs backdrop-blur-xs ${
                       cert.category === 'Certification'
@@ -198,18 +200,27 @@ export default function CertificationsSection() {
                   >
                     {cert.category === 'Certification' ? (
                       <Award className="h-3 w-3 shrink-0" />
+                    ) : cert.progressPercent !== undefined ? (
+                      <BookOpen className="h-3 w-3 shrink-0 text-emerald-400" />
                     ) : (
                       <Trophy className="h-3 w-3 shrink-0 text-amber-400" />
                     )}
-                    <span>{cert.category}</span>
+                    <span>{cert.badgeLabel ?? cert.category}</span>
                   </span>
+
+                  {cert.completionStatus && (
+                    <span className="inline-flex items-center gap-1 rounded-sm border border-emerald-500/40 bg-emerald-600 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-white shadow-xs">
+                      <CheckCircle2 className="h-3 w-3 shrink-0" />
+                      <span>{cert.completionStatus}</span>
+                    </span>
+                  )}
                 </div>
 
                 {/* Hover Overlay Hint */}
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-slate-900/0 transition-colors duration-200 group-hover:bg-slate-900/20">
                   <span className="inline-flex translate-y-1 items-center gap-1.5 rounded-sm bg-slate-900/90 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white opacity-0 shadow-md transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100">
                     <Eye className="h-3.5 w-3.5 text-blue-400" />
-                    <span>Inspect Certificate</span>
+                    <span>{cert.actionLabel ?? 'Inspect Certificate'}</span>
                   </span>
                 </div>
               </div>
@@ -217,23 +228,58 @@ export default function CertificationsSection() {
               {/* Card Content */}
               <div className="flex flex-1 flex-col justify-between p-5">
                 <div>
-                  <h2 className="text-sm font-extrabold leading-snug text-slate-900 transition-colors group-hover:text-blue-700">
-                    {cert.title}
-                  </h2>
+                  <div className="flex items-start justify-between gap-2">
+                    <h2 className="text-sm font-extrabold leading-snug text-slate-900 transition-colors group-hover:text-blue-700">
+                      {cert.title}
+                    </h2>
+                    {cert.completionStatus && (
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-sm border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-emerald-700">
+                        <CheckCircle2 className="h-3 w-3 shrink-0 text-emerald-600" />
+                        <span>{cert.completionStatus}</span>
+                      </span>
+                    )}
+                  </div>
 
                   <div className="mt-2 space-y-1.5">
                     <div className="flex items-start gap-1.5 text-xs text-slate-600">
                       <Building2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-600" />
                       <span className="font-semibold leading-snug">
                         {cert.issuer}
+                        {cert.platform ? (
+                          <span className="font-normal text-slate-400"> · {cert.platform}</span>
+                        ) : null}
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-1.5 font-mono text-[11px] text-slate-500">
-                      <Calendar className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                      <span>Completed: {cert.completionDate}</span>
-                    </div>
+                    {cert.completionDate && (
+                      <div className="flex items-center gap-1.5 font-mono text-[11px] text-slate-500">
+                        <Calendar className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                        <span>Completed: {cert.completionDate}</span>
+                      </div>
+                    )}
                   </div>
+
+                  {/* Course Completion Progress Highlight */}
+                  {cert.progressPercent !== undefined && (
+                    <div className="mt-3.5 rounded-sm border border-emerald-200/80 bg-emerald-50/50 p-2.5">
+                      <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
+                        <span className="font-bold uppercase tracking-wider text-emerald-800">
+                          {cert.progressPercent}% Course Completion
+                        </span>
+                        {cert.progressDetail && (
+                          <span className="font-semibold text-emerald-700">
+                            {cert.progressDetail}
+                          </span>
+                        )}
+                      </div>
+                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-sm bg-emerald-100">
+                        <div
+                          className="h-full bg-emerald-600 transition-all duration-300"
+                          style={{ width: `${cert.progressPercent}%` }}
+                        />
+                      </div>
+                    </div>
+                  )}
 
                   {/* Relevant Skills */}
                   {cert.skills.length > 0 && (
@@ -258,14 +304,14 @@ export default function CertificationsSection() {
                     className="flex flex-1 items-center justify-center gap-2 rounded-sm bg-slate-900 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition hover:bg-blue-600 cursor-pointer"
                   >
                     <Eye className="h-3.5 w-3.5" />
-                    <span>View Certificate</span>
+                    <span>{cert.actionLabel ?? 'View Certificate'}</span>
                   </button>
 
                   <a
                     href={cert.fileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    title="Open original certificate in new tab"
+                    title="Open original proof in new tab"
                     aria-label={`Open original ${cert.title} in new tab`}
                     className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-slate-200 bg-white text-slate-500 transition hover:border-blue-300 hover:bg-blue-50/50 hover:text-blue-700"
                   >

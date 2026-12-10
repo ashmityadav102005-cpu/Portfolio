@@ -15,6 +15,7 @@ import SkillsSection from './components/SkillsSection';
 import ProjectsSection from './components/ProjectsSection';
 import EducationSection from './components/EducationSection';
 import CertificationsSection from './components/CertificationsSection';
+import TryHackMeSection from './components/TryHackMeSection';
 import ContactSection from './components/ContactSection';
 import ResumeSection from './components/ResumeSection';
 import { FileText, ArrowLeft, Printer, ShieldCheck } from 'lucide-react';
@@ -136,6 +137,12 @@ export default function App() {
           {activeTab === 'certifications' && (
             <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
               <CertificationsSection />
+            </div>
+          )}
+
+          {activeTab === 'tryhackme' && (
+            <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
+              <TryHackMeSection />
             </div>
           )}
 

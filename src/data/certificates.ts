@@ -10,8 +10,21 @@ export interface CertificateItem {
   id: string;
   title: string;
   issuer: string;
-  completionDate: string;
+  /** Optional completion date (only populated when visible on the provided proof/certificate) */
+  completionDate?: string;
   category: CertificateCategory;
+  /** Optional custom category label (e.g. "Course Completion Achievement") */
+  badgeLabel?: string;
+  /** Optional learning platform name (e.g. "ViBe") */
+  platform?: string;
+  /** Optional completion status badge (e.g. "Completed") */
+  completionStatus?: string;
+  /** Optional course completion percentage (e.g. 100) */
+  progressPercent?: number;
+  /** Optional progress details (e.g. "1006/1006 lessons") */
+  progressDetail?: string;
+  /** Optional primary button label (defaults to "View Certificate") */
+  actionLabel?: string;
   skills: string[];
   /** Path to the certificate asset stored in /public/certificates/ (supports .jpg, .png, .webp, .pdf) */
   fileUrl: string;
@@ -122,6 +135,23 @@ export const certificateItems: CertificateItem[] = [
     summary: 'Certificate of Participation as Team Tech Trojans in HACKVERSE 2026.',
     skills: ['Team Collaboration', 'Hackathon Prototyping', 'Problem Solving'],
     fileUrl: '/certificates/hackverse-2026-innovation-hacks.jpg',
+    fileType: 'image',
+  },
+  {
+    id: 'mern-stack-foundations-acropolis-vibe',
+    title: 'MERN Stack Foundations',
+    issuer: 'Acropolis Institute',
+    platform: 'ViBe',
+    category: 'Achievement',
+    badgeLabel: 'Course Completion Achievement',
+    completionStatus: 'Completed',
+    progressPercent: 100,
+    progressDetail: '1006 / 1006 lessons',
+    actionLabel: 'View Achievement',
+    summary:
+      'Completed all 1006 lessons (100% progress) of MERN Stack Foundations offered by Acropolis Institute on the ViBe learning platform.',
+    skills: ['MongoDB', 'Express.js', 'React', 'Node.js', 'Full-Stack Web Development'],
+    fileUrl: '/certificates/mern-stack-foundations-vibe-acropolis.jpg',
     fileType: 'image',
   },
 ];
