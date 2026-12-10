@@ -14,6 +14,7 @@ import AboutSection from './components/AboutSection';
 import SkillsSection from './components/SkillsSection';
 import ProjectsSection from './components/ProjectsSection';
 import EducationSection from './components/EducationSection';
+import CertificationsSection from './components/CertificationsSection';
 import ContactSection from './components/ContactSection';
 import ResumeSection from './components/ResumeSection';
 import { FileText, ArrowLeft, Printer, ShieldCheck } from 'lucide-react';
@@ -21,6 +22,11 @@ import { FileText, ArrowLeft, Printer, ShieldCheck } from 'lucide-react';
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('about');
   const [isPrintMode, setIsPrintMode] = useState<boolean>(false);
+
+  const handleTabChange = (tab: string) => {
+    setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const triggerPrint = () => {
     window.print();
@@ -96,7 +102,7 @@ export default function App() {
 
       <Navbar 
         activeTab={activeTab} 
-        setActiveTab={setActiveTab} 
+        setActiveTab={handleTabChange} 
         onPrintMode={() => setIsPrintMode(true)} 
       />
 
@@ -124,6 +130,12 @@ export default function App() {
           {activeTab === 'education' && (
             <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
               <EducationSection />
+            </div>
+          )}
+
+          {activeTab === 'certifications' && (
+            <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
+              <CertificationsSection />
             </div>
           )}
 
