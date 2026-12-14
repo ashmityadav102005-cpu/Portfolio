@@ -53,7 +53,7 @@ export default function AboutSection() {
             <div className="absolute -inset-1 border border-blue-600/15 -translate-x-1 -translate-y-1 transition-all duration-300 group-hover:translate-x-0 group-hover:translate-y-0" />
             
             {/* Core Photo Frame */}
-            <div className="relative h-40 w-40 border-2 border-slate-900 bg-white overflow-hidden shadow-sm transition-transform duration-300 group-hover:scale-[1.02]">
+            <div className="relative h-40 w-40 border-2 border-slate-900 dark:border-slate-600 bg-white overflow-hidden shadow-sm transition-transform duration-300 group-hover:scale-[1.02]">
               {/* Subtle Tech Crosshairs */}
               <div className="absolute top-2 left-2 w-2.5 h-2.5 border-t border-l border-blue-500/50 z-20" />
               <div className="absolute top-2 right-2 w-2.5 h-2.5 border-t border-r border-blue-500/50 z-20" />
@@ -314,7 +314,7 @@ export default function AboutSection() {
             </div>
           </div>
 
-          <div className="mt-6 rounded-sm bg-slate-900 p-4 text-white">
+          <div className="mt-6 rounded-sm bg-slate-900 dark:bg-slate-950 dark:border dark:border-slate-800 p-4 text-white">
             <div className="flex items-start space-x-3">
               <ShieldAlert className="h-5 w-5 text-blue-400 shrink-0 mt-0.5" />
               <div>

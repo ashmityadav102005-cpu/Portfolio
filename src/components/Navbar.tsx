@@ -4,15 +4,18 @@
  */
 
 import React from 'react';
-import { Shield, FileText, Mail, User, Code2, GraduationCap, Award, Terminal } from 'lucide-react';
+import { Shield, FileText, Mail, User, Code2, GraduationCap, Award, Terminal, Sun, Moon } from 'lucide-react';
+import { Theme } from '../hooks/useTheme';
 
 interface NavbarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
   onPrintMode: () => void;
+  theme: Theme;
+  onToggleTheme: () => void;
 }
 
-export default function Navbar({ activeTab, setActiveTab, onPrintMode }: NavbarProps) {
+export default function Navbar({ activeTab, setActiveTab, onPrintMode, theme, onToggleTheme }: NavbarProps) {
   const navItems = [
     { id: 'about', label: 'About', mobileLabel: 'About', icon: User },
     { id: 'skills', label: 'Skills', mobileLabel: 'DSA', icon: Code2 },
@@ -73,7 +76,32 @@ export default function Navbar({ activeTab, setActiveTab, onPrintMode }: NavbarP
         </nav>
 
         {/* Action Buttons */}
-        <div className="flex shrink-0 items-center space-x-2.5 sm:space-x-3">
+        <div className="flex shrink-0 items-center space-x-2 sm:space-x-3">
+          <button
+            type="button"
+            id="btn-theme-toggle"
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-pressed={theme === 'dark'}
+            title={theme === 'dark' ? 'Dark Mode — Switch to Light Mode' : 'Light Mode — Switch to Dark Mode'}
+            className="relative flex h-8 w-8 items-center justify-center rounded-sm border border-slate-200 bg-white text-slate-700 shadow-sm transition-all duration-200 hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer"
+          >
+            <Sun
+              className={`h-4 w-4 text-amber-500 transition-all duration-300 ${
+                theme === 'dark'
+                  ? 'scale-0 -rotate-90 opacity-0 absolute'
+                  : 'scale-100 rotate-0 opacity-100'
+              }`}
+            />
+            <Moon
+              className={`h-4 w-4 text-blue-400 transition-all duration-300 ${
+                theme === 'dark'
+                  ? 'scale-100 rotate-0 opacity-100'
+                  : 'scale-0 rotate-90 opacity-0 absolute'
+              }`}
+            />
+          </button>
+
           <button
             type="button"
             onClick={onPrintMode}
@@ -87,7 +115,7 @@ export default function Navbar({ activeTab, setActiveTab, onPrintMode }: NavbarP
           <a
             href="mailto:ashmityadav102005@gmail.com"
             id="btn-quick-hire"
-            className="rounded-sm bg-slate-900 px-3 sm:px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-200 hover:bg-slate-800 active:scale-[0.98] whitespace-nowrap"
+            className="rounded-sm bg-slate-900 dark:bg-blue-600 px-3 sm:px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-200 hover:bg-slate-800 dark:hover:bg-blue-500 active:scale-[0.98] whitespace-nowrap"
           >
             Quick Hire
           </a>

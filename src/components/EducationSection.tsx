@@ -177,6 +177,7 @@ export default function EducationSection() {
                       stroke="#cbd5e1" 
                       strokeWidth={1}
                       strokeDasharray="4 4"
+                      className="dark:stroke-slate-700"
                     />
                     <text 
                       x={padding.left - 10} 
@@ -220,6 +221,7 @@ export default function EducationSection() {
                       y2={chartHeight - padding.bottom + 5} 
                       stroke="#cbd5e1" 
                       strokeWidth={1}
+                      className="dark:stroke-slate-700"
                     />
                     <text 
                       x={getX(p.x)} 
@@ -247,7 +249,7 @@ export default function EducationSection() {
                       fill="#ffffff" 
                       stroke={p.color} 
                       strokeWidth={3}
-                      className="transition-all duration-150"
+                      className="transition-all duration-150 dark:fill-slate-900"
                     />
                     
                     {/* Floating SGPA tooltip label */}
@@ -260,7 +262,8 @@ export default function EducationSection() {
                         width={44} 
                         height={18} 
                         rx={1} 
-                        fill="#1e293b" 
+                        fill="#1e293b"
+                        className="dark:fill-blue-600"
                       />
                       <text 
                         x={getX(p.x)} 

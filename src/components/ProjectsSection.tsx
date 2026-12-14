@@ -291,7 +291,7 @@ export default function ProjectsSection() {
                   type="button"
                   id="btn-view-hospital-readmission-ai"
                   onClick={() => setIsHospitalModalOpen(true)}
-                  className="inline-flex items-center gap-2 rounded-sm bg-[#0B1F3A] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-200 hover:bg-blue-700 active:scale-[0.99] cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-sm bg-[#0B1F3A] dark:bg-blue-600 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-200 hover:bg-blue-700 dark:hover:bg-blue-500 active:scale-[0.99] cursor-pointer"
                 >
                   <span>View Project</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -409,7 +409,7 @@ export default function ProjectsSection() {
                   type="button"
                   id="btn-view-profilelock"
                   onClick={() => setIsProfileLockOpen(true)}
-                  className="inline-flex items-center gap-2 rounded-sm bg-[#0B1F3A] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-200 hover:bg-[#14325B] active:scale-[0.99] cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-sm bg-[#0B1F3A] dark:bg-blue-600 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-200 hover:bg-[#14325B] dark:hover:bg-blue-500 active:scale-[0.99] cursor-pointer"
                 >
                   <span>View Project</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />

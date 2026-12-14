@@ -6,7 +6,8 @@
 import React, { Suspense, lazy, useState } from 'react';
 import Navbar from './components/Navbar';
 import AboutSection from './components/AboutSection';
-import { FileText, ArrowLeft, Printer, ShieldCheck } from 'lucide-react';
+import { useTheme } from './hooks/useTheme';
+import { FileText, ArrowLeft, Printer, ShieldCheck, Sun, Moon } from 'lucide-react';
 
 const SkillsSection = lazy(() => import('./components/SkillsSection'));
 const ProjectsSection = lazy(() => import('./components/ProjectsSection'));
@@ -30,6 +31,7 @@ function SectionLoader() {
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('about');
   const [isPrintMode, setIsPrintMode] = useState<boolean>(false);
+  const { theme, toggleTheme } = useTheme();
 
   const handleTabChange = (tab: string) => {
     setActiveTab(tab);
@@ -74,6 +76,20 @@ export default function App() {
           <div className="flex items-center space-x-2.5 w-full sm:w-auto font-sans">
             <button
               type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-pressed={theme === 'dark'}
+              title={theme === 'dark' ? 'Dark Mode — Switch to Light Mode' : 'Light Mode — Switch to Dark Mode'}
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer"
+            >
+              {theme === 'dark' ? (
+                <Moon className="h-3.5 w-3.5 text-blue-400" />
+              ) : (
+                <Sun className="h-3.5 w-3.5 text-amber-500" />
+              )}
+            </button>
+            <button
+              type="button"
               onClick={triggerPrint}
               className="flex-1 sm:flex-initial inline-flex items-center justify-center space-x-1.5 rounded-sm bg-blue-600 px-3.5 py-1.5 text-xs font-bold text-white shadow hover:bg-blue-700 transition cursor-pointer"
             >
@@ -104,7 +120,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#F4F4F5] flex flex-col text-slate-800">
       {/* Top Bar Banner / Recruiter Invitation */}
-      <div className="bg-slate-900 border-b border-slate-800 px-4 py-1.5 text-center text-[10px] text-white font-mono tracking-wide">
+      <div className="bg-slate-900 dark:bg-[#080D1A] border-b border-slate-800 px-4 py-1.5 text-center text-[10px] text-white font-mono tracking-wide">
         <span className="text-blue-500 font-extrabold animate-pulse">● ACTIVE INQUIRIES OPEN</span>
         <span className="mx-2 text-slate-700">|</span>
         <span>Candidate: Ashmit Yadav</span>
@@ -115,7 +131,9 @@ export default function App() {
       <Navbar 
         activeTab={activeTab} 
         setActiveTab={handleTabChange} 
-        onPrintMode={() => setIsPrintMode(true)} 
+        onPrintMode={() => setIsPrintMode(true)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       {/* Main Interactive Sandbox Canvas */}

@@ -9,7 +9,7 @@ import { Mail, Phone, MapPin } from 'lucide-react';
 
 export default function ResumeSection() {
   return (
-    <div className="mx-auto max-w-[800px] border border-neutral-200/60 bg-white p-5 shadow-md sm:p-12 print:border-none print:shadow-none print:p-0">
+    <div className="preserve-light mx-auto max-w-[800px] border border-neutral-200/60 bg-white p-5 shadow-md sm:p-12 print:border-none print:shadow-none print:p-0">
       
       {/* Header Container */}
       <div className="border-b-2 border-neutral-900 pb-5 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">

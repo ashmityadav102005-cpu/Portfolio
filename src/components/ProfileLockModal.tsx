@@ -153,7 +153,7 @@ export default function ProfileLockModal({ project, isOpen, onClose }: ProfileLo
                         onClick={() => setPreviewMode(state.id)}
                         className={`rounded-sm border px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider transition cursor-pointer ${
                           previewMode === state.id
-                            ? 'border-[#0B1F3A] bg-[#0B1F3A] text-white'
+                            ? 'border-[#0B1F3A] bg-[#0B1F3A] dark:border-blue-500 dark:bg-blue-600 text-white'
                             : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
                         }`}
                       >
@@ -303,7 +303,7 @@ export default function ProfileLockModal({ project, isOpen, onClose }: ProfileLo
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-sm bg-[#0B1F3A] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition hover:bg-[#132E54]"
+                      className="inline-flex items-center gap-2 rounded-sm bg-[#0B1F3A] dark:bg-blue-600 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition hover:bg-[#132E54] dark:hover:bg-blue-500"
                     >
                       <Github className="h-3.5 w-3.5" />
                       <span>View on GitHub</span>

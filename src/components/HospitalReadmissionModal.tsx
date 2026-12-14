@@ -292,7 +292,7 @@ export default function HospitalReadmissionModal({
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#0B1F3A] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition hover:bg-[#132E54]"
+                      className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#0B1F3A] dark:bg-blue-600 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition hover:bg-[#132E54] dark:hover:bg-blue-500"
                     >
                       <Github className="h-3.5 w-3.5" />
                       <span>View on GitHub</span>

@@ -96,12 +96,14 @@ export default function TryHackMeBadgeModal({
             {/* Enlarged Original Badge Preview */}
             <div className="bg-[#F4F4F5] p-6">
               <div className="mx-auto flex flex-col items-center justify-center rounded-sm border border-slate-200 bg-white p-6 shadow-xs">
-                <img
-                  src={badge.imageUrl}
-                  alt={`${badge.name} TryHackMe badge`}
-                  decoding="async"
-                  className="h-40 w-40 object-contain drop-shadow-sm"
-                />
+                <div className="preserve-light rounded-sm border border-slate-200 dark:border-slate-700 bg-white p-3 shadow-xs">
+                  <img
+                    src={badge.imageUrl}
+                    alt={`${badge.name} TryHackMe badge`}
+                    decoding="async"
+                    className="h-36 w-36 object-contain drop-shadow-sm"
+                  />
+                </div>
                 <span className="mt-4 inline-flex items-center gap-1.5 rounded-sm border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700">
                   <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
                   <span>Unlocked · {badge.category}</span>
@@ -140,7 +142,7 @@ export default function TryHackMeBadgeModal({
                 href={profileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-sm bg-slate-900 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-blue-600"
+                className="inline-flex items-center justify-center gap-2 rounded-sm bg-slate-900 dark:bg-blue-600 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-blue-600 dark:hover:bg-blue-500"
               >
                 <span>View on TryHackMe Profile</span>
                 <ExternalLink className="h-3.5 w-3.5" />

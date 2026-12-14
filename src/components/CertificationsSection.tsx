@@ -179,7 +179,7 @@ export default function CertificationsSection() {
                     alt={`${cert.title} certificate issued by ${cert.issuer}`}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full rounded-[2px] border border-slate-200/80 bg-white object-contain shadow-xs transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="preserve-light h-full w-full rounded-[2px] border border-slate-200/80 bg-white object-contain shadow-xs transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center rounded-[2px] border border-dashed border-slate-300 bg-white text-slate-500">
@@ -195,8 +195,8 @@ export default function CertificationsSection() {
                   <span
                     className={`inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider shadow-xs backdrop-blur-xs ${
                       cert.category === 'Certification'
-                        ? 'border-blue-200 bg-white/95 text-blue-700'
-                        : 'border-slate-300 bg-slate-900/90 text-white'
+                        ? 'border-blue-200 bg-white/95 text-blue-700 dark:border-blue-500/40 dark:bg-slate-900/90 dark:text-blue-300'
+                        : 'border-slate-300 bg-slate-900/90 text-white dark:border-slate-700'
                     }`}
                   >
                     {cert.category === 'Certification' ? (
@@ -302,7 +302,7 @@ export default function CertificationsSection() {
                   <button
                     type="button"
                     onClick={() => setSelectedCertificate(cert)}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-sm bg-slate-900 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition hover:bg-blue-600 cursor-pointer"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-sm bg-slate-900 dark:bg-blue-600 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition hover:bg-blue-600 dark:hover:bg-blue-500 cursor-pointer"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     <span>{cert.actionLabel ?? 'View Certificate'}</span>

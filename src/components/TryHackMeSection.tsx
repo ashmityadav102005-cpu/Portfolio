@@ -292,7 +292,7 @@ export default function TryHackMeSection() {
             >
               <div>
                 <div className="flex items-center justify-between gap-3">
-                  <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-sm border border-slate-200 bg-white p-2 shadow-xs transition-transform duration-200 group-hover:scale-105">
+                  <div className="preserve-light flex h-20 w-20 shrink-0 items-center justify-center rounded-sm border border-slate-200 dark:border-slate-700 bg-white p-2 shadow-xs transition-transform duration-200 group-hover:scale-105">
                     <img
                       src={badge.imageUrl}
                       alt={`${badge.name} TryHackMe badge`}
